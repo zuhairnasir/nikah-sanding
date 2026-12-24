@@ -161,13 +161,12 @@ h2{font-size:32px}
 <div class="rebung"></div>
 </main>
 <style>
-#yt{width:100%;max-width:430px;margin:0 auto;padding:22px 20px calc(var(--bar) + 22px);background:#f8e6e8;font-size:14px}
-#yt .ruang,#yt .kotak{width:200px;height:200px;margin:0 auto 8px}
+#yt{width:100%;max-width:430px;margin:0 auto;padding:12px 20px calc(var(--bar) + 12px);background:#f8e6e8;font-size:12px;line-height:1.35;text-align:center}
+#yt .ruang,#yt .kotak{width:200px;height:200px;margin:0 auto 6px}
 #yt .kotak{overflow:hidden;border-radius:8px;background:#4a2b3a}
 #yt iframe{display:block;width:100%;height:100%;border:0}
-#yt.mula .kotak{position:fixed;z-index:15;right:10px;bottom:calc(var(--bar) + 10px);box-shadow:0 8px 24px rgba(74,43,58,.35)}
 </style>
-<section id="yt" aria-label="Lagu"><div class="ruang"><div class="kotak"><div id="ytv"></div></div></div><p>Berpayung Tuhan, versi orkestra oleh SORA TUNE.<br>Lagu asal Nadin Amizah.</p></section>
+<section id="yt" aria-label="Lagu"><div class="ruang"><div class="kotak"><div id="ytv"></div></div></div><p>Berpayung Tuhan (orkestra), SORA TUNE</p></section>
 
 <style>
 .wakil{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px}
@@ -278,16 +277,16 @@ $('wakil').innerHTML=$('wakil2').innerHTML=baris;
 
 /* lagu */
 const LAGU='9aXkWJdL3mg',bl=$('btnLagu');
-let pemain=null,sedia=false,main=false,mahu=false,sambung=false,simpan=0;
+let pemain=null,sedia=false,main=false,mahu=false,sambung=false;
 const tanda=()=>{bl.classList.toggle('senyap',!main);bl.setAttribute('aria-pressed',String(main));bl.setAttribute('aria-label',main?'Hentikan lagu':'Main lagu')};
-const mainkan=()=>{mahu=true;if(!sedia)return;clearTimeout(simpan);$('yt').classList.add('mula');pemain.setVolume(60);pemain.playVideo();simpan=setTimeout(()=>$('yt').classList.remove('mula'),5000)};
+const mainkan=()=>{mahu=true;if(!sedia)return;pemain.setVolume(60);pemain.playVideo();};
 window.onYouTubeIframeAPIReady=()=>{pemain=new YT.Player('ytv',{host:'https://www.youtube-nocookie.com',videoId:LAGU,width:'100%',height:'100%',playerVars:{playsinline:1,loop:1,playlist:LAGU,rel:0,origin:location.origin},events:{
   onReady:()=>{sedia=true;if(mahu)mainkan()},
-  onStateChange:e=>{if(e.data===1){main=true;clearTimeout(simpan);simpan=setTimeout(()=>$('yt').classList.remove('mula'),4000)}else if(e.data===2)main=false;tanda()},
+  onStateChange:e=>{if(e.data===1){main=true;}else if(e.data===2)main=false;tanda()},
   onError:()=>{$('yt').hidden=true;$('yt').style.display='none';main=false;tanda()}}})};
 document.head.append(Object.assign(document.createElement('script'),{src:'https://www.youtube.com/iframe_api',async:true}));
 tanda();
-bl.addEventListener('click',()=>{if(main){mahu=false;pemain.pauseVideo();$('yt').classList.remove('mula')}else mainkan()});
+bl.addEventListener('click',()=>{if(main){mahu=false;pemain.pauseVideo()}else mainkan()});
 document.addEventListener('visibilitychange',()=>{if(!sedia)return;if(document.hidden){sambung=main;if(main)pemain.pauseVideo()}else if(sambung){sambung=false;mainkan()}});
 
 /* buka langsir */
