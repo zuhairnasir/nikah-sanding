@@ -121,6 +121,9 @@ h2{font-size:32px}
 .tarikh>div b{display:block;font-size:50px;line-height:.95;font-weight:500;letter-spacing:0;color:var(--ungu)}
 .awan{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0 14px}
 .awan p{font-size:20px;line-height:1.4;color:var(--ungu)}
+.acara{display:grid;grid-template-columns:auto auto;justify-content:center;gap:5px 18px;margin:12px 0 0;font-size:17px;line-height:1.35}
+.acara dt{text-align:right;font-weight:600;color:var(--ungu);font-variant-numeric:lining-nums}
+.acara dd{margin:0;text-align:left}
 #kira{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 0}
 #kira div+div{border-left:1px solid #dcb8c3}
 #kira b{display:block;font-size:29px;line-height:1.1;font-weight:500;color:var(--ungu);font-variant-numeric:tabular-nums lining-nums}
@@ -131,7 +134,9 @@ h2{font-size:32px}
   <div class="awan"><img src="awan.webp" alt=""><p class="ar" lang="ms-Arab" dir="rtl">١٩ شوال ١٤٤٨</p><img src="awan_r.webp" alt=""></div>
   <p><strong>Lot 2930, Jalan Rajawali,<br>Batu 9 Kebun Baharu,</strong><br>42500 Telok Panglima Garang, Selangor</p>
   <div class="btns" style="margin-top:18px"><button class="btn" data-buka="lokasi">Lihat lokasi</button><button class="btn b" data-buka="kalendar">Simpan tarikh</button></div>
-  <h2 style="margin-top:32px">Menghitung hari</h2>
+  <h2 style="margin-top:32px">Aturcara Majlis</h2>
+  <dl class="acara"><dt>11.00 Pagi</dt><dd>Majlis Bermula</dd><dt>12.30 Petang</dt><dd>Ketibaan Pengantin</dd><dt>4.00 Petang</dt><dd>Majlis Berakhir</dd></dl>
+  <h2 style="margin-top:30px">Menghitung hari</h2>
   <div id="kira" role="timer" aria-label="Kira detik ke majlis"><div><b id="kH">–</b><span>hari</span></div><div><b id="kJ">–</b><span>jam</span></div><div><b id="kM">–</b><span>minit</span></div><div><b id="kS">–</b><span>saat</span></div></div>
 </section>
 
@@ -150,6 +155,13 @@ h2{font-size:32px}
 <section id="ayat">
   <p class="ar" lang="ar" dir="rtl">وَخَلَقۡنَٰكُمۡ أَزۡوَٰجٗا</p>
   <p style="margin-top:8px"><em>“Dan Kami menciptakan kamu<br>berpasang-pasangan”</em><br>Surah An-Naba’ 78:8</p>
+</section>
+<section class="helai" id="doa">
+  <h2>Doa</h2>
+  <p class="ar" lang="ar" dir="rtl" style="font-size:22px;line-height:1.85;margin-top:10px;color:var(--ungu);text-wrap:balance">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ،<br>وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+  <p style="margin-top:8px;text-wrap:balance"><em>“Semoga Allah memberkatimu, melimpahkan keberkatan ke atasmu, dan menghimpunkan kamu berdua dalam kebaikan.”</em></p>
+  <p style="margin-top:4px;font-size:14px">Riwayat Abu Dawud &amp; at-Tirmidzi</p>
+  <p style="margin-top:16px;text-wrap:pretty">Ya Allah, berkatilah majlis ini dan satukanlah hati Aisyah &amp; Zuhair dengan kasih sayang dan rahmat‑Mu. Kurniakanlah mereka rumah tangga yang sakinah, mawaddah wa rahmah, serta zuriat yang soleh dan solehah. Kekalkanlah jodoh mereka hingga ke syurga‑Mu. Aamiin.</p>
 </section>
 <section class="helai" id="akhir">
   <img class="sulur l" src="sulur-kiri-2.webp" alt=""><img class="sulur r" src="sulur-kanan-2.webp" alt="">
