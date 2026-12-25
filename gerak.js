@@ -99,7 +99,7 @@
   };
   const bangun = () => { if (!raf) raf = requestAnimationFrame(pusingan); };
   const muat = u => new Promise((ok, tak) => { const i = new Image(); i.onload = () => ok(i); i.onerror = tak; i.src = u; });
-  Promise.all(['latar-2.jpg', 'orang-2.webp', 'bunga-2.webp'].map(muat)).then(g => {
+  Promise.all(['latar-3.jpg', 'orang-3.webp', 'bunga-3.webp'].map(muat)).then(g => {
     lapis = g.map(i => {
       const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i);
       [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(a => gl.texParameteri(gl.TEXTURE_2D, a[0], a[1])); return x;
