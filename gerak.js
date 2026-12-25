@@ -54,13 +54,28 @@
       }
       gl_Position = vec4(q.x*2. - 1., 1. - q.y*2., 0., 1.);
     }`;
-  const FS = 'precision mediump float; varying vec2 uv; uniform sampler2D g; void main(){ gl_FragColor = texture2D(g, uv); }';
+  const FS = `
+    precision highp float; varying vec2 uv; uniform sampler2D g; uniform float kelipA, kelipB;
+    vec4 kelopak(vec4 c, vec2 e, vec2 r, float cerun, float b, vec3 kulit){
+      vec2 d = uv*vec2(1080.,928.) - e; d.y -= d.x*cerun; vec2 n = d/r; float dlm = 1. - smoothstep(.82, 1.05, length(n));
+      float garis = -1.05 + 1.65*b + .30*b*(1. - n.x*n.x);
+      c.rgb = mix(c.rgb, kulit, dlm * (1. - smoothstep(garis-.06, garis+.06, n.y)) * step(.02, b));
+      c.rgb = mix(c.rgb, vec3(.20,.12,.13), dlm * (1. - smoothstep(.10, .24, abs(n.y-garis))) * step(.02, b));
+      return c;
+    }
+    void main(){
+      vec4 c = texture2D(g, uv);
+      if (kelipA > .02) { c = kelopak(c, vec2(432.1,247.8), vec2(21.5,15.2), .05, kelipA, vec3(1.000,0.933,0.871)); c = kelopak(c, vec2(485.1,256.2), vec2(17.8,14.6), .12, kelipA, vec3(1.000,0.933,0.871)); }
+      if (kelipB > .02) { c = kelopak(c, vec2(641.8,164.4), vec2(14.8,9.6), -.15, kelipB, vec3(1.000,0.910,0.812)); c = kelopak(c, vec2(696.1,153.8), vec2(14.8,9.4), -.08, kelipB, vec3(1.000,0.910,0.812)); }
+      gl_FragColor = c;
+    }`;
   const buat = (j, k) => { const s = gl.createShader(j); gl.shaderSource(s, k); gl.compileShader(s); return s; };
   const pr = gl.createProgram();
   gl.attachShader(pr, buat(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, buat(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(pr)); return; }
   gl.useProgram(pr);
-  const uT = gl.getUniformLocation(pr, 't'), uJ = gl.getUniformLocation(pr, 'jenis');
+  const uT = gl.getUniformLocation(pr, 't'), uJ = gl.getUniformLocation(pr, 'jenis'), uA = gl.getUniformLocation(pr, 'kelipA'), uB = gl.getUniformLocation(pr, 'kelipB');
+  const kelip = (t, tiap, mula) => Math.max(0, 1 - Math.max(0, Math.abs((t + mula) % tiap - .11) - .03)/.09);
   const NX = 54, NY = 60, v = [];
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = i/NX, b = j/NY, c = (i+1)/NX, d = (j+1)/NY; v.push(a,b, c,b, a,d, a,d, c,b, c,d); }
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
@@ -74,7 +89,7 @@
   };
   const lukis = t => {
     gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uT, t);
-    lapis.forEach((x, i) => { gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1f(uJ, i); gl.drawArrays(gl.TRIANGLES, 0, NX*NY*6); });
+    lapis.forEach((x, i) => { gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1f(uJ, i); gl.uniform1f(uA, i === 1 ? kelip(t, 3.9, 1.4) : 0); gl.uniform1f(uB, i === 1 ? kelip(t, 4.8, .5) : 0); gl.drawArrays(gl.TRIANGLES, 0, NX*NY*6); });
   };
   const elok = () => { const p = new Uint8Array(4); gl.readPixels(kanvas.width >> 1, kanvas.height >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p); return p[3] > 200; };
   const pusingan = n => {
@@ -84,7 +99,7 @@
   };
   const bangun = () => { if (!raf) raf = requestAnimationFrame(pusingan); };
   const muat = u => new Promise((ok, tak) => { const i = new Image(); i.onload = () => ok(i); i.onerror = tak; i.src = u; });
-  Promise.all(['latar-1.jpg', 'orang-1.webp', 'bunga-1.webp'].map(muat)).then(g => {
+  Promise.all(['latar-2.jpg', 'orang-2.webp', 'bunga-2.webp'].map(muat)).then(g => {
     lapis = g.map(i => {
       const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i);
       [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(a => gl.texParameteri(gl.TEXTURE_2D, a[0], a[1])); return x;
