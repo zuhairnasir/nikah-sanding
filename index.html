@@ -75,8 +75,27 @@ h2{font-size:32px}
 .kilau:nth-of-type(1){left:9%;top:52%}.kilau:nth-of-type(2){left:86%;top:56%;animation-delay:-1.1s}.kilau:nth-of-type(3){left:15%;top:72%;animation-delay:-2.3s}.kilau:nth-of-type(4){left:91%;top:78%;animation-delay:-3.2s}.kilau:nth-of-type(5){left:52%;top:90%;animation-delay:-1.8s}
 @keyframes kelip{0%,55%,100%{opacity:0;transform:scale(.4)}75%{opacity:.95;transform:scale(1.15)}}
 .muncul{opacity:0;translate:0 16px;transition:opacity .9s ease,translate .9s ease}.muncul.ada{opacity:1;translate:0 0}
+/* ruang tulisan: kelopak dan rama-rama di belakang ayat */
+#isi{position:relative}#gugur{position:absolute;inset:0;z-index:0;pointer-events:none}
+#gugur .gugur{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;max-height:100%}
+#isi>section{position:relative;z-index:1}
+.sulur{transform-origin:50% 0;animation:buai 7s ease-in-out infinite alternate}.sulur.r{animation-duration:8.2s;animation-delay:-4s}
+.awan img,.hias img{animation:embus 5.5s ease-in-out infinite alternate}@keyframes embus{from{transform:translateY(-1.5px) rotate(-.9deg)}to{transform:translateY(1.5px) rotate(.9deg)}}
+/* pentas di kiri kanan, skrin lebar sahaja */
+#sisi{display:none}
+@media(min-width:760px){
+#sisi{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#efd7dc url(sisi-kain.webp) center/cover}
+#sisi i{position:absolute;display:block}
+#sisi .alun{left:-3%;right:-3%;top:-6px;height:clamp(150px,25vh,230px);background:url(sisi-alun.webp) 50% 0/auto 100% repeat-x;transform-origin:50% 0;animation:alun 6s ease-in-out infinite alternate}
+#sisi .bawah{left:-4%;right:-4%;bottom:-14px;height:clamp(110px,19vh,170px);background:url(sisi-bunga.webp) 30% 100%/auto 100% repeat-x;transform-origin:50% 100%;animation:bunga 5s ease-in-out infinite alternate}
+#sisi .b1{bottom:22px;background-position-x:75%;opacity:.75;filter:blur(1.2px);animation-duration:6.6s;animation-delay:-2s}
+#sisi .gugur{position:absolute;inset:0;width:100%;height:100%}
+}
+@keyframes alun{from{transform:skewX(-.7deg) scaleY(.985)}to{transform:skewX(.7deg) scaleY(1.015)}}
+@keyframes bunga{from{transform:skewX(-1.5deg)}to{transform:skewX(1.5deg)}}
 @media(min-width:481px){#kad,#yt,#bar,#pintu,dialog{max-width:clamp(350px,60vh,430px)!important}}
 </style>
+<div id="sisi" aria-hidden="true"><i class="alun"></i><i class="bawah b1"></i><i class="bawah b2"></i></div>
 <main id="kad">
 <section id="muka">
   <div id="kelopak" aria-hidden="true"></div>
@@ -115,6 +134,7 @@ h2{font-size:32px}
 #jemputan .hos{line-height:1.35}
 @media(max-width:380px){.helai{padding-inline:40px}}
 </style>
+<div id="isi"><div id="gugur" aria-hidden="true"></div>
 <section class="helai" id="jemputan">
   <img class="sulur l" src="sulur-kiri-2.webp" alt=""><img class="sulur r" src="sulur-kanan-2.webp" alt="">
   <p class="ar" lang="ar" dir="rtl" style="font-size:22px;line-height:1.6">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
@@ -155,7 +175,7 @@ h2{font-size:32px}
 </section>
 
 <style>
-#ayat{padding:28px 36px;background:#f8e6e8;color:var(--ungu)}
+#ayat{padding:28px 36px;background:rgba(243,208,215,.45);color:var(--ungu)}
 #ayat .ar{font-size:28px;line-height:1.7;white-space:nowrap}
 #akhir{padding-bottom:26px}
 .hakcipta em{display:block;margin-top:30px}
@@ -203,6 +223,7 @@ h2{font-size:32px}
   <p class="hakcipta">© 2026 Aisyah &amp; Zuhair<br>Hak cipta terpelihara<em>Terima kasih kerana menjadi<br>sebahagian daripada kisah kami</em></p>
 </section>
 <div class="rebung"></div>
+</div>
 </main>
 <style>
 #yt{width:100%;max-width:430px;margin:0 auto;padding:12px 20px calc(var(--bar) + 12px);background:#f8e6e8;font-size:12px;line-height:1.35;text-align:center}
@@ -391,5 +412,6 @@ muat();
 }
 </script>
 <script src="gerak.js?v=3" defer></script>
+<script src="gugur.js?v=1" defer></script>
 </body>
 </html>
